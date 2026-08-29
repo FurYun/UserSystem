@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title th:text="${siteName}">用户中心</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         background: #f0f2f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08);
+          padding: 40px; width: 380px; }
+  h1 { font-size: 22px; text-align: center; color: #1f2329; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #86909c; font-size: 13px; margin-bottom: 28px; }
+  label { display: block; font-size: 13px; color: #4e5969; margin: 14px 0 6px; }
+  input[type=text], input[type=password] { width: 100%; padding: 10px 12px; border: 1px solid #d4d7de;
+          border-radius: 8px; font-size: 14px; }
+  input:focus { outline: none; border-color: #165dff; }
+  button { width: 100%; margin-top: 24px; padding: 11px; background: #165dff; color: #fff;
+           border: none; border-radius: 8px; font-size: 15px; cursor: pointer; }
+  button:hover { background: #4080ff; }
+  .alert { background: #ffece8; color: #f53f3f; border-radius: 8px; padding: 10px 12px;
+           font-size: 13px; margin-bottom: 14px; }
+  .info  { background: #e8f3ff; color: #165dff; border-radius: 8px; padding: 10px 12px;
+           font-size: 13px; margin-bottom: 14px; }
+  .divider { display: flex; align-items: center; color: #86909c; font-size: 12px; margin: 22px 0 14px; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #e5e6eb; }
+  .divider span { padding: 0 12px; }
+  .providers { display: flex; gap: 10px; }
+  .providers a { flex: 1; text-align: center; padding: 9px; border: 1px solid #d4d7de; border-radius: 8px;
+                 color: #4e5969; text-decoration: none; font-size: 14px; }
+  .providers a:hover { border-color: #165dff; color: #165dff; }
+  .foot { text-align: center; margin-top: 22px; font-size: 13px; }
+  .foot a { color: #165dff; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 th:text="${siteName}">用户中心</h1>
+  <p class="subtitle">登录以继续</p>
+
+  <div class="alert" th:if="${error == 'bad_credentials'}">用户名或密码错误</div>
+  <div class="alert" th:if="${error == 'locked'}">账号已临时锁定，请稍后再试</div>
+  <div class="alert" th:if="${error == 'disabled'}">账号已被禁用</div>
+  <div class="alert" th:if="${error == 'oauth2'}">第三方登录失败，请重试或使用密码登录</div>
+  <div class="info" th:if="${logout}">已安全退出登录</div>
+
+  <form th:action="@{/login}" method="post">
+    <label for="username">用户名</label>
+    <input type="text" id="username" name="username" th:value="${username}" required autofocus autocomplete="username">
+    <label for="password">密码</label>
+    <input type="password" id="password" name="password" required autocomplete="current-password">
+    <button type="submit">登 录</button>
+  </form>
+
+  <th:block th:if="${!#lists.isEmpty(providers)}">
+    <div class="divider"><span>或使用第三方账号</span></div>
+    <div class="providers">
+      <a th:each="p : ${providers}" th:href="@{'/oauth2/authorization/' + ${p.id}}" th:text="${p.label}">GitHub</a>
+    </div>
+  </th:block>
+
+  <p class="foot" th:if="${registrationEnabled}">注册方式请联系站点管理员开启</p>
+</div>
+</body>
+</html>

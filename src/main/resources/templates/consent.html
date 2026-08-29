@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>授权确认</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         background: #f0f2f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08); padding: 40px; width: 420px; }
+  h1 { font-size: 20px; text-align: center; color: #1f2329; margin-bottom: 6px; }
+  .subtitle { text-align: center; color: #86909c; font-size: 13px; margin-bottom: 24px; }
+  .scopes { margin-bottom: 24px; }
+  .scopes li { list-style: none; padding: 10px 12px; border: 1px solid #e5e6eb; border-radius: 8px;
+               margin-bottom: 8px; font-size: 14px; color: #4e5969; display: flex; justify-content: space-between; }
+  .scopes code { color: #86909c; font-size: 12px; }
+  .row { display: flex; gap: 12px; }
+  .row a, .row button { flex: 1; padding: 11px; border: none; border-radius: 8px; font-size: 15px;
+                        text-align: center; text-decoration: none; }
+  .deny { background: #f2f3f5; color: #4e5969; }
+  .allow { background: #165dff; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>授权请求</h1>
+  <p class="subtitle"><b th:text="${clientName}">应用</b> 申请访问你的 <span th:text="${siteName}">用户中心</span> 账号</p>
+  <form th:action="@{/oauth2/authorize}" method="post">
+    <input type="hidden" name="client_id" th:value="${clientId}">
+    <input type="hidden" name="state" th:value="${state}">
+    <input type="hidden" th:each="s : ${scopes}" name="scope" th:value="${s.value}">
+    <ul class="scopes">
+      <li th:each="s : ${scopes}">
+        <span th:text="${s.text}">scope 描述</span>
+        <code th:text="${s.value}">scope</code>
+      </li>
+    </ul>
+    <div class="row">
+      <a class="deny" th:href="@{/}">拒 绝</a>
+      <button class="allow" type="submit">同 意 授 权</button>
+    </div>
+  </form>
+</div>
+</body>
+</html>

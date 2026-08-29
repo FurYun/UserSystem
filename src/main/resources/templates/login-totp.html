@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>两步验证</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         background: #f0f2f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08); padding: 40px; width: 380px; }
+  h1 { font-size: 22px; text-align: center; color: #1f2329; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #86909c; font-size: 13px; margin-bottom: 28px; }
+  input[type=text] { width: 100%; padding: 10px 12px; border: 1px solid #d4d7de; border-radius: 8px;
+                     font-size: 20px; letter-spacing: 8px; text-align: center; }
+  input:focus { outline: none; border-color: #165dff; }
+  button { width: 100%; margin-top: 24px; padding: 11px; background: #165dff; color: #fff;
+           border: none; border-radius: 8px; font-size: 15px; cursor: pointer; }
+  .alert { background: #ffece8; color: #f53f3f; border-radius: 8px; padding: 10px 12px;
+           font-size: 13px; margin-bottom: 14px; }
+  .hint { color: #86909c; font-size: 12px; margin-top: 14px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>两步验证</h1>
+  <p class="subtitle" th:text="${siteName}">用户中心</p>
+  <div class="alert" th:if="${error}" th:text="${error}">验证码不正确</div>
+  <form th:action="@{/login/totp}" method="post">
+    <input type="text" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="12"
+           placeholder="6 位动态码或恢复码" required autofocus autocomplete="one-time-code">
+    <button type="submit">验 证</button>
+  </form>
+  <p class="hint">输入验证器 App 中的动态码；丢失设备时可输入备用恢复码。</p>
+</div>
+</body>
+</html>

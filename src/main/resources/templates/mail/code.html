@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body style="margin:0; padding:0; background:#f0f2f5; font-family: system-ui, 'Microsoft YaHei', sans-serif;">
+<div style="max-width:480px; margin:32px auto; background:#ffffff; border-radius:12px; padding:40px;">
+  <h2 style="font-size:20px; color:#1f2329; margin:0 0 8px;" th:text="${siteName}">用户中心</h2>
+  <p style="font-size:14px; color:#4e5969; margin:0 0 24px;">你正在进行身份验证，本次验证码为：</p>
+  <div style="background:#f7f8fa; border-radius:8px; padding:20px; text-align:center;">
+    <span style="font-size:32px; font-weight:700; letter-spacing:10px; color:#165dff;" th:text="${code}">000000</span>
+  </div>
+  <p style="font-size:13px; color:#86909c; margin:20px 0 0;"
+     th:if="${ttlMinutes > 0}" th:text="'验证码 ' + ${ttlMinutes} + ' 分钟内有效，请勿泄露给他人。'">
+    验证码 10 分钟内有效，请勿泄露给他人。
+  </p>
+</div>
+</body>
+</html>

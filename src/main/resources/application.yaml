@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: UserSystem
+  docker:
+    compose:
+      # docker-compose.yml 供手头有 Docker 的开发者使用；默认不自动拉起
+      enabled: false
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:usersystem}?preserveInstants=true&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&useUnicode=true&characterEncoding=utf8&serverTimezone=UTC
+    username: ${MYSQL_USERNAME:usersystem}
+    password: ${MYSQL_PASSWORD:usersystem}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration
+  session:
+    data:
+      redis:
+        repository-type: indexed
+        namespace: usersystem
+        flush-mode: on-save
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  thymeleaf:
+    cache: ${USERSYSTEM_TEMPLATE_CACHE:true}
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+
+usersystem:
+  # 发行者标识：留空则按请求推导；多实例/反代部署请显式配置完整 URL
+  issuer: ${USERSYSTEM_ISSUER:}
+  # 敏感配置（SMTP 密码、第三方登录凭据等）的 AES-256-GCM 主密钥，Base64 编码的 32 字节；生产必填
+  master-key: ${APP_MASTER_KEY:}
+  # 初始管理员密码；留空则首次启动随机生成并打印到日志
+  admin-initial-password: ${ADMIN_INITIAL_PASSWORD:}

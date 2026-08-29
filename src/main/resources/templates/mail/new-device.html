@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body style="margin:0; padding:0; background:#f0f2f5; font-family: system-ui, 'Microsoft YaHei', sans-serif;">
+<div style="max-width:480px; margin:32px auto; background:#ffffff; border-radius:12px; padding:40px;">
+  <h2 style="font-size:20px; color:#1f2329; margin:0 0 8px;" th:text="${siteName}">用户中心</h2>
+  <p style="font-size:14px; color:#4e5969; margin:0 0 16px;">你的账号刚刚在一份新设备上登录：</p>
+  <table style="width:100%; font-size:14px; color:#4e5969; background:#f7f8fa; border-radius:8px;"
+         cellpadding="10">
+    <tr><td style="color:#86909c;">登录时间</td><td th:text="${time}">2026-01-01 00:00:00</td></tr>
+    <tr><td style="color:#86909c;">IP 地址</td><td th:text="${ip}">127.0.0.1</td></tr>
+    <tr><td style="color:#86909c;">设备信息</td><td th:text="${userAgent}">Mozilla/5.0</td></tr>
+  </table>
+  <p style="font-size:13px; color:#f53f3f; margin:20px 0 0;">
+    如果这不是你本人的操作，请立即修改密码并检查账号安全设置。
+  </p>
+</div>
+</body>
+</html>

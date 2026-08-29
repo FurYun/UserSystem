@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title th:text="${siteName}">用户中心</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         background: #f0f2f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08); padding: 40px; width: 420px; }
+  h1 { font-size: 22px; text-align: center; color: #1f2329; margin-bottom: 24px; }
+  p.welcome { text-align: center; font-size: 15px; color: #4e5969; margin-bottom: 24px; }
+  .links { display: grid; gap: 10px; }
+  .links a { display: block; text-align: center; padding: 11px; border: 1px solid #d4d7de; border-radius: 8px;
+             color: #165dff; text-decoration: none; font-size: 14px; }
+  form { margin-top: 10px; }
+  button { width: 100%; padding: 11px; background: #f2f3f5; color: #4e5969; border: none;
+           border-radius: 8px; font-size: 14px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1 th:text="${siteName}">用户中心</h1>
+  <p class="welcome">已登录：<b th:text="${username}">user</b></p>
+  <div class="links">
+    <a href="/oauth2/device_verification">设备登录验证</a>
+    <a href="/.well-known/openid-configuration">OIDC 发现文档</a>
+  </div>
+  <form th:action="@{/logout}" method="post">
+    <button type="submit">退出登录</button>
+  </form>
+</div>
+</body>
+</html>

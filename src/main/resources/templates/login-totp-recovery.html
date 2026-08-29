@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>备用恢复码</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         background: #f0f2f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08); padding: 40px; width: 420px; }
+  h1 { font-size: 22px; text-align: center; color: #1f2329; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #86909c; font-size: 13px; margin-bottom: 20px; }
+  .warn { background: #fff7e8; color: #d25f00; border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px; }
+  .codes { background: #f7f8fa; border-radius: 8px; padding: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+           font-family: monospace; font-size: 15px; margin-bottom: 20px; }
+  .codes div { text-align: center; }
+  a.btn { display: block; text-align: center; padding: 11px; background: #165dff; color: #fff;
+          border-radius: 8px; font-size: 15px; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>备用恢复码</h1>
+  <p class="subtitle" th:text="${siteName}">用户中心</p>
+  <div class="warn">请立即将以下恢复码保存到安全的地方。每个恢复码只能使用一次，且<b>仅本次展示</b>。</div>
+  <div class="codes">
+    <div th:each="c : ${codes}" th:text="${c}">00000-00000</div>
+  </div>
+  <a class="btn" href="/" th:text="'继续 → ' + ${siteName}">继续</a>
+</div>
+</body>
+</html>

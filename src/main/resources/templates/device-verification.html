@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设备登录验证</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         background: #f0f2f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08); padding: 40px; width: 420px; }
+  h1 { font-size: 22px; text-align: center; color: #1f2329; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #86909c; font-size: 13px; margin-bottom: 24px; }
+  input[type=text] { width: 100%; padding: 12px; border: 1px solid #d4d7de; border-radius: 8px;
+                     font-size: 20px; letter-spacing: 4px; text-align: center; text-transform: uppercase; }
+  button { width: 100%; margin-top: 20px; padding: 11px; background: #165dff; color: #fff;
+           border: none; border-radius: 8px; font-size: 15px; cursor: pointer; }
+  .ok { background: #e8ffea; color: #00b42a; border-radius: 8px; padding: 12px; text-align: center;
+        font-size: 14px; }
+  .hint { color: #86909c; font-size: 12px; margin-top: 14px; text-align: center; }
+  code { background: #f7f8fa; padding: 2px 8px; border-radius: 6px; font-size: 16px; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>设备登录验证</h1>
+  <p class="subtitle" th:text="${siteName}">用户中心</p>
+
+  <div class="ok" th:if="${approved}">✓ 设备已成功授权，请返回设备查看。</div>
+
+  <th:block th:unless="${approved}">
+    <form th:action="@{/oauth2/device_verification}" method="post">
+      <th:block th:if="${userCode == null}">
+        <input type="text" name="user_code" placeholder="输入设备上显示的代码" required autofocus>
+        <button type="submit">下一步</button>
+        <p class="hint">在设备上启动登录后，将显示的代码输入到这里。</p>
+      </th:block>
+      <th:block th:unless="${userCode == null}">
+        <p style="text-align:center; font-size:14px; color:#4e5969; margin-bottom:16px;">
+          请确认设备上显示的代码为：<br><br><code th:text="${userCode}">ABCD-EFGH</code>
+        </p>
+        <input type="hidden" name="user_code" th:value="${userCode}">
+        <button type="submit">确认授权该设备</button>
+        <p class="hint">确认后设备将自动完成登录。</p>
+      </th:block>
+    </form>
+  </th:block>
+</div>
+</body>
+</html>

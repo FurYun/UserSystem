@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出错了</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         background: #f0f2f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08); padding: 40px; width: 380px;
+          text-align: center; }
+  h1 { font-size: 40px; color: #86909c; margin-bottom: 12px; }
+  p { color: #4e5969; font-size: 14px; margin-bottom: 24px; }
+  a { color: #165dff; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>:(</h1>
+  <p>请求处理出现问题，请返回重试。</p>
+  <a href="/login">返回登录</a>
+</div>
+</body>
+</html>

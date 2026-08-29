@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绑定两步验证</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         background: #f0f2f5; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,.08); padding: 40px; width: 420px; }
+  h1 { font-size: 22px; text-align: center; color: #1f2329; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #86909c; font-size: 13px; margin-bottom: 20px; }
+  .qr { display: block; margin: 0 auto 16px; }
+  .secret { background: #f7f8fa; border: 1px dashed #d4d7de; border-radius: 8px; padding: 10px;
+            text-align: center; font-family: monospace; font-size: 14px; word-break: break-all; margin-bottom: 6px; }
+  .hint { color: #86909c; font-size: 12px; text-align: center; margin-bottom: 18px; }
+  input[type=text] { width: 100%; padding: 10px 12px; border: 1px solid #d4d7de; border-radius: 8px;
+                     font-size: 20px; letter-spacing: 8px; text-align: center; }
+  button { width: 100%; margin-top: 18px; padding: 11px; background: #165dff; color: #fff;
+           border: none; border-radius: 8px; font-size: 15px; cursor: pointer; }
+  .alert { background: #ffece8; color: #f53f3f; border-radius: 8px; padding: 10px 12px;
+           font-size: 13px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>绑定两步验证</h1>
+  <p class="subtitle" th:text="${siteName}">用户中心</p>
+  <div class="alert" th:if="${error}" th:text="${error}">动态码不正确</div>
+  <img class="qr" th:src="${qrImage}" width="200" height="200" alt="TOTP 二维码">
+  <p class="secret" th:text="${secret}">SECRET</p>
+  <p class="hint">使用 Google Authenticator 等验证器 App 扫码；无法扫码时可手动输入上方密钥。</p>
+  <form th:action="@{/login/totp-setup}" method="post">
+    <input type="text" name="code" inputmode="numeric" pattern="[0-9]*" maxlength="6"
+           placeholder="输入 6 位动态码" required autofocus autocomplete="one-time-code">
+    <button type="submit">确认绑定并继续登录</button>
+  </form>
+</div>
+</body>
+</html>
